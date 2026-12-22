@@ -69,3 +69,8 @@ Testler uygulama mantığını ve seri iletişimin simüle edilmiş davranışla
 - `profiles/` — örnek profil
 - `assets/` — uygulama ve tuş görselleri
 - `test/` — otomatik testler
+## Ekran görüntüleri
+### Ana ekran
+![Deck Studio ana ekranı](docs/screenshots/ui-main.png)
+### Makro düzenleyici
+![Deck Studio makro düzenleyici](docs/screenshots/ui-macro.png)
