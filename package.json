@@ -1,0 +1,21 @@
+{
+  "name": "deck-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ESP32-S3 DIY Stream Deck icin Electron masaustu denetleyicisi",
+  "main": "main.js",
+  "author": "Deck Studio",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@nut-tree-fork/nut-js": "4.2.6",
+    "serialport": "13.0.0"
+  },
+  "devDependencies": {
+    "electron": "45.8.2"
+  }
+}
