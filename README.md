@@ -74,3 +74,53 @@ Testler uygulama mantığını ve seri iletişimin simüle edilmiş davranışla
 ![Deck Studio ana ekranı](docs/screenshots/ui-main.png)
 ### Makro düzenleyici
 ![Deck Studio makro düzenleyici](docs/screenshots/ui-macro.png)
+## ESP32-S3 pin bağlantıları
+Aşağıdaki tablo, önceki Deck Studio firmware yapılandırmasının varsayılan bağlantılarıdır (ILI9341 SPI TFT ve XPT2046 dokunmatik). Bu depo yalnızca masaüstü uygulamasını içerir; firmware ve pin ayarları kullanılan cihazda ayrıca bulunmalıdır. Farklı firmware veya ekran kullanıyorsan kendi yapılandırmanı kontrol et.
+| İşlev | ESP32-S3 | Ekran / dokunmatik modülü pini |
+|---|---|---|
+| TFT MOSI (SPI veri) | GPIO 11 | SDI / MOSI |
+| TFT SCLK (SPI saat) | GPIO 12 | SCK / CLK |
+| TFT MISO (SPI okuma) | GPIO 13 | SDO / MISO |
+| TFT CS | GPIO 10 | CS / TFT_CS |
+| TFT DC | GPIO 9 | DC / RS |
+| TFT RST | GPIO 8 | RESET / RST |
+| TFT arka ışık (PWM) | GPIO 7 | LED / BL |
+| Dokunmatik CS | GPIO 4 | T_CS / Touch_CS |
+| Dokunmatik CLK | GPIO 12 (ortak) | T_CLK / T_SCK |
+| Dokunmatik MOSI | GPIO 11 (ortak) | T_DIN / T_MOSI |
+| Dokunmatik MISO | GPIO 13 (ortak) | T_DO / T_MISO |
+| Dokunmatik IRQ | Bağlanmaz | T_IRQ |
+| Besleme | 3.3 V | VCC / 3V3 |
+| Toprak | GND | GND |
+
+TFT ve dokunmatik SPI veri ve saat hatlarını paylaşır; CS pinleri ayrıdır. XPT2046 3.3 V mantıkla çalışır; 5 V mantık uygulama. Modülün besleme ve arka ışık gereksinimlerini kendi veri sayfasından kontrol et; arka ışık akımı GPIO kapasitesini aşıyorsa uygun sürücü kullan. GPIO 19/20 yerel USB için ayrılmıştır.
+
+## Gerekli donanım
+
+- **Kart:** Yerel USB OTG destekli ESP32-S3 geliştirme kartı (ör. ESP32-S3 DevKitC-1; N8R8 veya N16R8). PSRAM zorunlu değildir. Kart üzerinde listelenen GPIO pinlerinin erişilebilir olduğundan emin ol.
+- **Ekran:** XPT2046 dokunmatik denetleyicili 2,4 inç, 240 × 320 SPI TFT ekran; varsayılan sürücü ILI9341. Önceki firmware ST7789 / ST7789_2 ve 240 × 240 GC9A01 sürücülerini de destekler; farklı ekranlarda sürücü seçimi ve uyumlu dokunmatik gerekir.
+- **Diğerleri:** USB veri kablosu, bağlantı kabloları ve gerekirse breadboard. Arka ışığın akım gereksinimine göre uygun sürücü devresi gerekebilir.
+
+## Firmware ve yazılım
+
+Bu depo yalnızca Electron masaüstü uygulamasını içerir; cihaza uyumlu ESP32-S3 firmware ayrıca yüklenmelidir. Önceki firmware Arduino IDE, ESP32 kart paketi ve TFT_eSPI, ArduinoJson ile PNGdec kütüphanelerini kullanıyordu. Kullanılan firmwarein sürücü seçimi, USB seri/HID ayarları ve pinleri cihaza uygun olmalıdır.
+
+### Önceki firmware için Arduino IDE ayarları
+
+- Kart: **ESP32S3 Dev Module**; flash boyutunu kartındaki modüle göre seç.
+- USB Mode: **USB-OTG (TinyUSB)**; USB CDC On Boot: **Enabled**. Aynı USB portunda HID ve seri iletişim için TinyUSB gerekir.
+- Partition Scheme: **Huge APP (3MB No OTA/1MB SPIFFS)**; PSRAM gerekli değil.
+- Önceki belgelerde test edilen kütüphaneler: **TFT_eSPI 2.5.43**, **ArduinoJson 7.4.3**, **PNGdec 1.1.6**. LittleFS, FS, SPI, USB ve USBHIDKeyboard ESP32 çekirdeğiyle gelir.
+- TFT sürücüsü ve pin tanımları firmwarein `User_Setup.h` dosyasına göre seçilir. Bu depo firmware dosyasını barındırmadığından tek başına karta yüklenebilir bir firmware sağlamaz.
+
+Fiziksel kart ve ekranın uyumluluğu ayrıca doğrulanmalıdır.
+
+
+
+## Teşekkür ve ilham
+
+Mimari tasarımda yaklaşımlarından ilham aldığımız açık kaynak projelere ve katkıda bulunanlara teşekkürler:
+
+- [Fenish/decky](https://github.com/Fenish/decky)
+- [fadyfaheem/stream32](https://github.com/fadyfaheem/stream32)
+- [jangellx/ESPDeck](https://github.com/jangellx/ESPDeck)
